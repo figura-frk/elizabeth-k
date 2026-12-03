@@ -268,7 +268,7 @@
           <p class="lk-price">2 499 ₽</p>
           <div class="lk-actions">
             <a class="lk-apply" href="https://t.me/elizabethkisten?text=Хочу%20купить%20гайд%20по%20портфолио" target="_blank" rel="noopener">Купить</a>
-            <a class="lk-more" href="https://t.me/elizabethkisten?text=Расскажите%20подробнее%20о%20гайде" target="_blank" rel="noopener">Подробнее <span aria-hidden="true">&rarr;</span></a>
+            <a class="lk-more" href="https://t.me/elizabethkisten?text=Расскажите%20подробнее%20о%20гайде" target="_blank" rel="noopener" data-open-guide aria-haspopup="dialog">Подробнее <span aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
 
@@ -301,6 +301,110 @@
   </main>
 
   <a class="lk-up" href="#top" aria-label="Наверх"><span aria-hidden="true">&uarr;</span></a>
+
+<!-- ===== Гайд по портфолио: всплывающее окно ===== -->
+<style>
+  .gm-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; z-index: 9999; padding: 16px; }
+  .gm-overlay.gm-open { display: flex; }
+  .gm-modal { background: var(--paper); border: 3px solid var(--ink); max-width: 860px; width: 100%; max-height: 92vh; overflow-y: auto; position: relative; font-family: 'Montserrat', Arial, sans-serif; color: var(--ink); }
+  .gm-head { background: var(--lemon); border-bottom: 3px solid var(--ink); padding: 22px 56px 18px 24px; }
+  .gm-kicker { font-family: 'Courier New', monospace; font-weight: 700; font-size: 13px; text-transform: uppercase; }
+  .gm-title { font-weight: 700; text-transform: uppercase; font-size: 26px; line-height: 1.1; margin: 6px 0 0; }
+  .gm-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 2px solid var(--ink); background: var(--paper); font-size: 20px; line-height: 1; cursor: pointer; }
+  .gm-body { padding: 22px 24px 26px; }
+  .gm-lead { font-size: 16px; line-height: 1.5; margin: 0 0 18px; }
+  .gm-gallery { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 20px; scroll-snap-type: x mandatory; }
+  .gm-gallery img { height: 300px; width: auto; border: 2px solid var(--ink); flex: 0 0 auto; scroll-snap-align: start; cursor: zoom-in; }
+  .gm-h { font-family: 'Courier New', monospace; font-weight: 700; text-transform: uppercase; font-size: 14px; margin: 0 0 8px; }
+  .lk .gm-list { list-style: disc; margin: 0 0 22px; padding-left: 20px; line-height: 1.55; font-size: 15px; }
+  .gm-list li::marker { color: var(--lk-cursor); }
+  .gm-tariffs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .gm-tariff { border: 2.5px solid var(--ink); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .gm-tname { font-weight: 700; text-transform: uppercase; font-size: 15px; }
+  .gm-price { font-weight: 700; font-size: 28px; }
+  .gm-tdesc { font-size: 14px; line-height: 1.5; flex: 1; }
+  .gm-buy { display: block; text-align: center; background: var(--lemon); border: 2.5px solid var(--ink); padding: 12px; font-weight: 700; text-transform: uppercase; color: var(--ink); text-decoration: none; font-size: 14px; }
+  .gm-buy:hover { background: var(--ink); color: var(--lemon); }
+  .gm-note { font-size: 12px; margin: 14px 0 0; color: var(--muted); }
+  .gm-note a { color: var(--ink); }
+  .gm-zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; z-index: 10000; cursor: zoom-out; }
+  .gm-zoom img { max-width: 92vw; max-height: 92vh; border: 3px solid var(--ink); background: var(--paper); }
+  @media (max-width: 640px) {
+    .gm-tariffs { grid-template-columns: 1fr; }
+    .gm-title { font-size: 21px; }
+    .gm-gallery img { height: 230px; }
+  }
+</style>
+
+<div class="gm-overlay" id="gm-overlay" aria-hidden="true">
+  <div class="gm-modal" role="dialog" aria-modal="true" aria-labelledby="gm-title">
+    <button class="gm-close" type="button" aria-label="Закрыть">×</button>
+    <div class="gm-head">
+      <div class="gm-kicker">PDF · 36 страниц</div>
+      <h2 class="gm-title" id="gm-title">Гайд по портфолио для художников</h2>
+    </div>
+    <div class="gm-body">
+      <p class="gm-lead">Как собрать портфолио слой за слоем — от идентичности и позиционирования до письма в галерею. Для тех, кто собирает портфолио впервые, и для тех, кто хочет перепроверить себя.</p>
+
+      <div class="gm-gallery">
+        <img src="assets/guide/guide-preview-1.jpg" alt="Обложка гайда">
+        <img src="assets/guide/guide-preview-2.jpg" alt="Страница «Портфолио — это пирог»">
+        <img src="assets/guide/guide-preview-3.jpg" alt="Пример CV">
+        <img src="assets/guide/guide-preview-4.jpg" alt="Подписи для фотографии и видео">
+        <img src="assets/guide/guide-preview-5.jpg" alt="Частые ошибки и чек-лист">
+      </div>
+
+      <p class="gm-h">Что внутри</p>
+      <ul class="gm-list">
+        <li>структура портфолио и порядок блоков</li>
+        <li>биография, CV и artist statement — с примером CV</li>
+        <li>как подписывать и показывать работы: живопись, скульптура, инсталляция, фотография, видео, звук, перформанс, цифровое искусство</li>
+        <li>технические моменты: формат, сетка, шрифты, сжатие файла</li>
+        <li>сайт художника и письмо галерее</li>
+        <li>частые ошибки и чек-лист готового портфолио</li>
+        <li>шаблон таблицы для инвентаризации работ</li>
+        <li>бонус: как работать с гайдом вместе с нейросетью</li>
+      </ul>
+
+      <p class="gm-h">Выберите формат</p>
+      <div class="gm-tariffs">
+        <div class="gm-tariff">
+          <div class="gm-tname">Гайд</div>
+          <div class="gm-price">2 499 ₽</div>
+          <div class="gm-tdesc">PDF-гайд и шаблон инвентаризации. Файл придёт в Telegram-бот и на почту сразу после оплаты.</div>
+          <a class="gm-buy" href="https://link.payform.ru/?paymentLinkId=2a61b837-dda6-4906-b67c-f4af710e0a31" target="_blank" rel="noopener">Купить гайд</a>
+        </div>
+        <div class="gm-tariff">
+          <div class="gm-tname">Гайд + поддержка</div>
+          <div class="gm-price">5 499 ₽</div>
+          <div class="gm-tdesc">Всё то же плюс неделя моей письменной поддержки в Telegram: проверю ваше портфолио и отвечу на вопросы, в том числе о продвижении. Файл нужно прислать в течение 30 дней после покупки.</div>
+          <a class="gm-buy" href="https://link.payform.ru/?paymentLinkId=2abda24d-0532-4af2-a3d5-df7785a3df4e" target="_blank" rel="noopener">Купить с поддержкой</a>
+        </div>
+      </div>
+      <p class="gm-note">Оплачивая, вы принимаете условия <a href="https://docs.google.com/document/d/1tws0WYlxJLjvtiqu_32xUOlp7mY3PDdiJcyfcR9kHFQ/edit?usp=sharing" target="_blank" rel="noopener">публичной оферты</a>.</p>
+    </div>
+  </div>
+</div>
+<div class="gm-zoom" id="gm-zoom"><img alt=""></div>
+
+<script>
+  (function () {
+    var ov = document.getElementById('gm-overlay');
+    var zoom = document.getElementById('gm-zoom');
+    function open(e) { if (e) e.preventDefault(); ov.classList.add('gm-open'); ov.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+    function close() { ov.classList.remove('gm-open'); ov.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+    document.querySelectorAll('[data-open-guide]').forEach(function (b) { b.addEventListener('click', open); });
+    ov.querySelector('.gm-close').addEventListener('click', close);
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { zoom.style.display = 'none'; close(); } });
+    ov.querySelectorAll('.gm-gallery img').forEach(function (img) {
+      img.addEventListener('click', function () { zoom.querySelector('img').src = img.src; zoom.style.display = 'flex'; });
+    });
+    zoom.addEventListener('click', function () { zoom.style.display = 'none'; });
+  })();
+</script>
+<!-- ===== конец блока ===== -->
+
 </div>
 
 </body>
