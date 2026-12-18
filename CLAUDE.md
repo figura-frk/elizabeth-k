@@ -126,7 +126,7 @@
   вне сайта: если заказчица закроет доступ, ссылка молча сломается.
 - Кнопки «Подать заявку» ведут в Telegram-бота @elizabethkisten_bot (`?start=consult|mentor|portfolio|study|site`); код бота — `~/Sites/elizabeth-k-bot`.
 - Соцсети проставлены: личный телеграм `@elizabethkisten`, канал
-  «Кусаем искусство» `@kussaem`, инстаграм `instagram.com/barrrss`.
+  «Кусаем искусство» `@kussaem`, инстаграм `instagram.com/curatrrix`.
 - Курсор: `assets/cursor.png` — обычный, `assets/cursor-active.png` — на
   нажатие (лимон с контуром чернилами). Оба вырезаны из `cursor.ani`;
   анимированные курсоры браузеры не поддерживают.
